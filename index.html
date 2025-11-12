@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marwadi University - Department of Computer Engineering</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+       
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            padding: 3rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -50%;
+            width: 200%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.05) 10px,
+                rgba(255, 255, 255, 0.05) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+
+        .header__content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header__title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        .header__subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+      
+        .nav {
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav__list {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0;
+            list-style: none;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav__item {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .nav__link {
+            display: block;
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            text-align: center;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav__link:hover {
+            background-color: var(--bg-light);
+            border-bottom-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+      
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+       
+        .section {
+            background: var(--white);
+            margin-bottom: 2rem;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .section:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .section__title {
+            color: var(--primary-color);
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--accent-color);
+            position: relative;
+        }
+
+        .section__title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--secondary-color);
+        }
+
+        
+        .mission-list {
+            list-style: none;
+        }
+
+        .mission-list__item {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .mission-list__item::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .mission-list__item:hover {
+            color: var(--primary-color);
+            transform: translateX(4px);
+        }
+
+    
+        .pso-list {
+            list-style: none;
+            counter-reset: pso-counter;
+        }
+
+        .pso-list__item {
+            counter-increment: pso-counter;
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .pso-list__item::before {
+            content: counter(pso-counter, decimal-leading-zero);
+            position: absolute;
+            left: -12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-color);
+            color: var(--white);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .pso-list__item:hover {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            transform: translateX(8px);
+        }
+
+        
+        .grid {
+            display: grid;
+            gap: 1rem;
+            list-style: none;
+        }
+
+        .grid--courses {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .grid--recruiters {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .card {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card--recruiter {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+
+     
+        .footer {
+            background: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--secondary-color));
+        }
+
+        @media (max-width: 768px) {
+            .nav__list {
+                flex-direction: column;
+            }
+
+            .nav__item {
+                flex: none;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .grid--courses,
+            .grid--recruiters {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 2rem 1rem;
+            }
+
+            .section__title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header__content">
+            <h1 class="header__title">Marwadi University</h1>
+            <h2 class="header__subtitle">Department of Computer Engineering</h2>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <ul class="nav__list">
+            <li class="nav__item">
+                <a href="#vision" class="nav__link">Vision</a>
+            </li>
+            <li class="nav__item">
+                <a href="#mission" class="nav__link">Mission</a>
+            </li>
+            <li class="nav__item">
+                <a href="#pso" class="nav__link">Program Specific Outcomes</a>
+            </li>
+            <li class="nav__item">
+                <a href="#courses" class="nav__link">Courses Offered</a>
+            </li>
+            <li class="nav__item">
+                <a href="#recruiters" class="nav__link">Top Recruiters</a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section class="section" id="vision">
+            <h3 class="section__title">Vision</h3>
+            <p>
+                To impart quality technical education through research, innovation, and teamwork for creating professionally superior and ethically strong manpower that meets the global challenges of engineering industries and research organizations.
+            </p>
+        </section>
+
+        <section class="section" id="mission">
+            <h3 class="section__title">Mission</h3>
+            <ul class="mission-list">
+                <li class="mission-list__item">Maintain state-of-the-art ICT enabled teaching and learning methodologies.</li>
+                <li class="mission-list__item">Enable graduates to become digital age literates, innovators, and professionals.</li>
+                <li class="mission-list__item">Provide skills, knowledge, and attitudes for success as engineers, leaders, and entrepreneurs.</li>
+                <li class="mission-list__item">Prepare graduates for lifelong learning and career challenges.</li>
+            </ul>
+        </section>
+
+        <section class="section" id="pso">
+            <h3 class="section__title">Program Specific Outcomes (PSOs)</h3>
+            <ol class="pso-list">
+                <li class="pso-list__item">Apply knowledge and competence in the design and development of computer-based systems addressing industrial and social needs.</li>
+                <li class="pso-list__item">Adapt to emerging technological advancements including cybersecurity, AR/VR, and IoT.</li>
+            </ol>
+        </section>
+
+        <section class="section" id="courses">
+            <h3 class="section__title">Courses Offered</h3>
+            <ul class="grid grid--courses">
+                <li class="card">B.Tech in Computer Engineering</li>
+                <li class="card">B.Tech in Cyber Security</li>
+                <li class="card">M.Tech in Computer Engineering</li>
+                <li class="card">Ph.D. in Computer Science & Engineering</li>
+            </ul>
+        </section>
+
+        <section class="section" id="recruiters">
+            <h3 class="section__title">Top Recruiters</h3>
+            <ul class="grid grid--recruiters">
+                <li class="card card--recruiter">TCS</li>
+                <li class="card card--recruiter">Infosys</li>
+                <li class="card card--recruiter">Capgemini</li>
+                <li class="card card--recruiter">Wipro</li>
+                <li class="card card--recruiter">LTIMindtree</li>
+                <li class="card card--recruiter">Cognizant</li>
+                <li class="card card--recruiter">Reliance Industries</li>
+            </ul>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>© 2025/26 Marwadi University - Department of Computer Engineering</p>
+        <p>// VIVEK JOTVA //</p>
+    </footer>
+</body>
+</html>
